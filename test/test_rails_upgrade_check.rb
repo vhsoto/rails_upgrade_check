@@ -100,4 +100,16 @@ class RailsUpgradeCheckTest < Minitest::Test
     assert_equal 0, code
     assert_equal RailsUpgradeCheck::VERSION, out.strip
   end
+  def test_app_without_ruby_version_file_does_not_crash
+    require "tmpdir"
+    require "fileutils"
+    Dir.mktmpdir do |dir|
+      FileUtils.cp_r(Dir.glob(File.join(FIXTURE, "*")), dir)
+      refute File.exist?(File.join(dir, ".ruby-version"))
+      out = StringIO.new
+      code = RailsUpgradeCheck.run([dir], out: out, err: StringIO.new)
+      assert_equal 0, code
+      assert_includes out.string, "Ruby:"
+    end
+  end
 end

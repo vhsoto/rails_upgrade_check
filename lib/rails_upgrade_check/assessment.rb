@@ -85,7 +85,7 @@ module RailsUpgradeCheck
 
     def detect_ruby(lock, gemfile)
       rv = read(".ruby-version")&.strip
-      m = rv.match(/(\d+\.\d+(?:\.\d+)?)/); return m[1] if m
+      m = rv && rv.match(/(\d+\.\d+(?:\.\d+)?)/); return m[1] if m
       return lock.ruby_version if lock&.ruby_version
       m = gemfile&.match(/^\s*ruby\s+['"]([^'"]+)['"]/)
       m && m[1][/\d+\.\d+(\.\d+)?/]
