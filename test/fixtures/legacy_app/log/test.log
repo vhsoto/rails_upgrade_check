@@ -1,0 +1,4 @@
+DEPRECATION WARNING: Passing a class to the \`class_name\` is deprecated (called from x)
+DEPRECATION WARNING: Passing a class to the \`class_name\` is deprecated (called from y)
+INFO normal line
+DEPRECATION WARNING: Something else is deprecated and will be removed in Rails 6.1. (called from z)

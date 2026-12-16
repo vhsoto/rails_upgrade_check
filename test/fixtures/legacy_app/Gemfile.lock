@@ -1,0 +1,31 @@
+GEM
+  remote: https://rubygems.org/
+  specs:
+    actionpack (5.2.8.1)
+      activesupport (= 5.2.8.1)
+    activerecord (5.2.8.1)
+      activesupport (= 5.2.8.1)
+    activesupport (5.2.8.1)
+    authlogic (4.4.2)
+      activerecord (>= 4.2, < 5.3)
+    paperclip (6.1.0)
+      activemodel (>= 4.2.0)
+    rails (5.2.8.1)
+      actionpack (= 5.2.8.1)
+      activerecord (= 5.2.8.1)
+    sprockets-rails (3.4.2)
+
+PLATFORMS
+  ruby
+
+DEPENDENCIES
+  authlogic (= 4.4.2)
+  paperclip
+  rails (= 5.2.8.1)
+  sprockets-rails
+
+RUBY VERSION
+   ruby 2.7.3p183
+
+BUNDLED WITH
+   2.3.24
