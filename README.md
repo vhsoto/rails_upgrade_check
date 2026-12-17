@@ -19,7 +19,11 @@ It does not run the test suite, change files, access the network, or check gem m
 
 ## Install
 
-Not published yet. From a local checkout:
+```bash
+gem install rails_upgrade_check
+```
+
+Or, from a local checkout:
 
 ```bash
 gem build rails_upgrade_check.gemspec

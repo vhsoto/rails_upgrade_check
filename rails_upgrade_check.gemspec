@@ -15,6 +15,8 @@ Gem::Specification.new do |spec|
 
   spec.metadata = {
     "source_code_uri" => "https://github.com/vhsoto/rails_upgrade_check",
+    "changelog_uri" => "https://github.com/vhsoto/rails_upgrade_check/blob/main/CHANGELOG.md",
+    "bug_tracker_uri" => "https://github.com/vhsoto/rails_upgrade_check/issues",
     "rubygems_mfa_required" => "true"
   }
 
