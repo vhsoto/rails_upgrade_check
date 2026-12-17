@@ -26,8 +26,8 @@ gem install rails_upgrade_check
 Or, from a local checkout:
 
 ```bash
-gem build rails_upgrade_check.gemspec
-gem install ./rails_upgrade_check-0.1.0.gem
+gem build *.gemspec
+gem install ./rails_upgrade_check-*.gem
 ```
 
 ## Usage
