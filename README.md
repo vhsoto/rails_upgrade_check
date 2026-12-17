@@ -7,7 +7,7 @@ It is derived from the [`rails-legacy-upgrade-assessment`](https://github.com/vh
 ## What it checks
 
 - **Versions:** Rails (from `Gemfile.lock`, or the `Gemfile` if there is no lockfile), Ruby (`.ruby-version`, lockfile `RUBY VERSION`, or the `Gemfile`), Bundler.
-- **Support status:** flags Rails below 7.1 and Ruby below 3.2 as end-of-life *as of late 2026*, and tells you to confirm on the official maintenance pages.
+- **Support status:** flags Rails below 8.1 and Ruby below 3.3 as end-of-life *as of December 2026*, warns when a supported Ruby (3.3/3.4/4.0) misses the 2026-11-18 security patch release, and tells you to confirm on the official maintenance pages.
 - **Stack:** asset pipeline / JS bundler, test framework, database adapter, CI system, autoloader, dual boot (`Gemfile.next`).
 - **Gem constraints:** for each direct dependency, reads the Rails requirements recorded in `Gemfile.lock` (`activerecord`, `railties`, ...) and reports the first upcoming Rails minor that the installed version does not support. Example on a Rails 5.2 app: `authlogic 4.4.2 depends on activerecord (>= 4.2, < 5.3): not compatible with Rails 6.0`.
 - **Known legacy gems:** paperclip, webpacker, protected_attributes, therubyracer, rails-assets-*, coffee-rails, and others, with the usual path forward.

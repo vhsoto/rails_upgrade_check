@@ -12,10 +12,15 @@ module RailsUpgradeCheck
       "7.2" => "3.1", "8.0" => "3.2", "8.1" => "3.2"
     }.freeze
 
-    # Snapshot of support status, as stated by the rails-legacy-upgrade-assessment skill (late 2026).
-    # Confirm on https://rubyonrails.org/maintenance and https://www.ruby-lang.org/en/downloads/branches/.
-    RAILS_EOL_BELOW = "7.1"
-    RUBY_EOL_BELOW = "3.2"
+    # Snapshot of support status (checked 2026-12-17).
+    # Rails: only 8.1 gets security fixes (8.0 ended 2026-11-07) - https://rubyonrails.org/maintenance
+    # Ruby: 3.2 EOL 2026-04-01; 3.3 legacy maintenance until 2027-03-31 - https://www.ruby-lang.org/en/downloads/branches/
+    RAILS_EOL_BELOW = "8.1"
+    RUBY_EOL_BELOW = "3.3"
+
+    # First patch release with the fixes from the 2026-11-18 Regexp/String security advisory
+    # (https://www.ruby-lang.org/en/news/). Older patches of these series are vulnerable.
+    RUBY_MIN_PATCH = { "3.3" => "3.3.14", "3.4" => "3.4.13", "4.0" => "4.0.10" }.freeze
 
     RAILS_COMPONENTS = %w[rails railties activerecord activesupport actionpack actionview].freeze
 
@@ -107,6 +112,8 @@ module RailsUpgradeCheck
                    end
       s["ruby"] = if ruby.nil? then "unknown (no .ruby-version, lockfile RUBY VERSION or Gemfile ruby line)"
                   elsif cmp(ruby, RUBY_EOL_BELOW) < 0 then "Ruby #{ruby} is below #{RUBY_EOL_BELOW}: end-of-life as of late 2026 (confirm on ruby-lang.org)"
+                  elsif (fix = RUBY_MIN_PATCH[minor(ruby)]) && cmp(ruby, fix) < 0
+                    "Ruby #{ruby} is supported but misses the 2026-11-18 security fixes: upgrade to #{fix} or newer (confirm on ruby-lang.org)"
                   else "Ruby #{ruby} is #{RUBY_EOL_BELOW} or newer (confirm current status on ruby-lang.org)"
                   end
       s

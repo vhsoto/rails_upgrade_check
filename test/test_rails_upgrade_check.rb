@@ -30,6 +30,28 @@ class RailsUpgradeCheckTest < Minitest::Test
     assert_includes d["support"]["ruby"], "end-of-life"
   end
 
+  def support_for(rails, ruby)
+    RailsUpgradeCheck::Assessment.new(FIXTURE).send(:support, rails, ruby)
+  end
+
+  def test_rails_8_0_and_ruby_3_2_are_eol_in_december_2026
+    s = support_for("8.0.3", "3.2.9")
+    assert_includes s["rails"], "end-of-life"
+    assert_includes s["ruby"], "end-of-life"
+  end
+
+  def test_rails_8_1_and_patched_ruby_are_not_eol
+    s = support_for("8.1.4.1", "3.4.13")
+    refute_includes s["rails"], "end-of-life"
+    refute_includes s["ruby"], "end-of-life"
+    refute_includes s["ruby"], "security fixes"
+  end
+
+  def test_warns_on_unpatched_supported_ruby
+    assert_includes support_for("8.1.4.1", "4.0.9")["ruby"], "upgrade to 4.0.10"
+    assert_includes support_for("8.1.4.1", "3.3.13")["ruby"], "upgrade to 3.3.14"
+  end
+
   def test_detects_gem_constraint_blocking_next_hop
     f = assessment["gem_findings"].find { |x| x["gem"] == "authlogic" }
     refute_nil f
